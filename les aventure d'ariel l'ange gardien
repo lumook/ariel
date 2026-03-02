@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collection Little Ariel - Livres pour Enfants</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #FFD700;
+            --soft-pink: #FFB6C1;
+            --sky-blue: #87CEEB;
+            --lavender: #E6E6FA;
+            --cream: #FFF8DC;
+            --night-blue: #191970;
+            --star-yellow: #FFFACD;
+            --text-dark: #2C3E50;
+            --text-light: #5D6D7E;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Header Magique */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: sparkle 20s linear infinite;
+        }
+
+        @keyframes sparkle {
+            0% { transform: translate(0,0); }
+            100% { transform: translate(50px,50px); }
+        }
+
+        .header h1 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .angel-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Navigation Collections */
+        .collections-nav {
+            background: white;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .collection-btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-heart { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); color: #fff; }
+        .btn-night { background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); color: #fff; }
+        .btn-light { background: linear-gradient(135deg, #fad0c4 0%, #ffd1ff 100%); color: #fff; }
+
+        .collection-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .collection-btn.active {
+            transform: scale(1.1);
+            box-shadow: 0 0 0 4px rgba(255,255,255,0.5), 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Sections */
+        .collection-section {
+            display: none;
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .collection-section.active {
+            display: block;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Grille de Livres */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        /* Carte Livre 3D */
+        .book-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .book-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .book-cover {
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .cover-heart { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); }
+        .cover-night { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; }
+        .cover-light { background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); }
+
+        .book-number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.9);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .cover-night .book-number {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .book-cover-content {
+            z-index: 2;
+        }
+
+        .book-cover h3 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .book-cover .theme-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.9);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            color: var(--text-dark);
+        }
+
+        .cover-night .theme-badge {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .book-info {
+            padding: 1.5rem;
+            background: white;
+        }
+
+        .book-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .book-theme {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .read-btn {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .read-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Modal Lecture */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 800px;
+            margin: 2rem auto;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            animation: modalOpen 0.4s ease;
+            box-shadow: 0 25px 100px rgba(0,0,0,0.3);
+        }
+
+        @keyframes modalOpen {
+            from { opacity: 0; transform: scale(0.9) translateY(50px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-header {
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-header.heart { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); }
+        .modal-header.night { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; }
+        .modal-header.light { background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.9);
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            transform: rotate(90deg);
+            background: white;
+        }
+
+        .modal-header h2 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-header .theme {
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        .modal-body {
+            padding: 3rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+
+        .modal-body p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #fff5f5 0%, #fff0f0 100%);
+            border-left: 4px solid #ff6b6b;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 10px 10px 0;
+            font-style: italic;
+            font-weight: 600;
+            color: #c92a2a;
+        }
+
+        .story-end {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px dashed #e0e0e0;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 1.5rem;
+            letter-spacing: 5px;
+            margin-top: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.5rem; }
+            .books-grid { grid-template-columns: 1fr; }
+            .modal-content { margin: 0; border-radius: 0; min-height: 100vh; }
+        }
+
+        /* Effets spéciaux */
+        .glow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.3) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-star {
+            position: absolute;
+            color: rgba(255,215,0,0.3);
+            animation: floatStar 15s infinite ease-in-out;
+            font-size: 2rem;
+        }
+
+        @keyframes floatStar {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floating-elements" id="floatingStars"></div>
+
+    <header class="header">
+        <div class="angel-icon">👼🤖</div>
+        <h1>Little Ariel</h1>
+        <p>La Collection Complète - 21 Histoires pour Grandir avec le Cœur</p>
+    </header>
+
+    <nav class="collections-nav">
+        <button class="collection-btn btn-heart active" onclick="showCollection('heart')">
+            💝 Leçons du Cœur
+        </button>
+        <button class="collection-btn btn-night" onclick="showCollection('night')">
+            🌙 Gardien de la Nuit
+        </button>
+        <button class="collection-btn btn-light" onclick="showCollection('light')">
+            ✨ Poches de Lumière
+        </button>
+    </nav>
+
+    <!-- Collection 1: Leçons du Cœur -->
+    <section id="heart" class="collection-section active">
+        <h2 class="section-title">Collection Leçons du Cœur</h2>
+        <p class="section-subtitle">7 histoires pour cultiver les belles valeurs de la vie</p>
+        
+        <div class="books-grid">
+            <div class="book-card" onclick="openBook('heart1')">
+                <div class="book-cover cover-heart">
+                    <div class="glow"></div>
+                    <div class="book-number">1</div>
+                    <div class="book-cover-content">
+                        <h3>Little Ariel et le trésor du partage</h3>
+                        <span class="theme-badge">Le partage</span>
+                    </div>
+                </div>
+                <div class="book-info">
+                    <h4 class="book-title">Le trésor du partage</h4>
+                    <p class="book-theme">🎁 Le partage illumine les cœurs</p>
+                    <button class="read-btn">Lire l'histoire</button>
+                </div>
+            </div>
+
+            <div class="book-card" onclick="openBook('heart2')">
+                <div class="book-cover cover-heart">
+                    <div class="glow"></div>
+                    <div class="book-number">2</div>
+                    <div class="book-cover-content">
+                        <h3>Little Ariel et la lumière de la gentillesse</h3>
+                        <span class="theme-badge">La gentillesse</span>
+                    </div>
+                </div>
+                <div class="book-info">
+                    <h4 class="book-title">La lumière de la gentillesse</h4>
+                    <p class="book-theme">💛 Les petits gestes changent tout</p>
+                    <button class="read-btn">Lire l'histoire</button>
+                </div>
+            </div>
+
+            <div class="book-card" onclick="openBook('heart3')">
+                <div class="book-cover cover-heart">
+                    <div class="glow"></div>
+                    <div class="book-number">3</div>
+                    <div class="book-cover-content">
+                        <h3>Little Ariel et le courage silencieux</h3>
+                        <span class="theme-badge">Le courage</span>
+                    </div>
+                </div>
+                <div class="book-info">
+                    <h4 class="book-title">Le courage silencieux</h4>
+                    <p class="book-theme">🦁 Avancer malgré la peur</p>
+                    <button class="read-btn">Lire l'histoire</button>
+                </div>
+            </div>
+
+            <div class="book-card" onclick="openBook('heart4')">
+                <div class="book-cover cover-heart">
+                    <div class="glow"></div>
+                    <div class="book-number">4</div>
+                    <div class="book-cover-content">
+                        <h3>Little Ariel et la force de croire en soi</h3>
+                        <span class="theme-badge">Confiance en soi</span>
+                    </div>
+                </div>
+                <div class="book-info">
+                    <h4 class="book-title">La force de croire en soi</h4>
+                    <p class="book-theme">🌟 À ton rythme, avec ton cœur</p>
+                    <button class="read-btn">Lire l'histoire</button>
+                </div>
+            </div>
+
+            <div class="book-card" onclick="openBook('heart5')">
+                <div class="book-cover cover-heart">
+                    <div class="glow"></div>
+                    <div class="book-number">5</div>
+                    <div class="book-cover-content">
+                        <h3>Little Ariel et le nuage de la tristesse</h3>
+                        <span class="theme-badge">Émotions</span>
+                    </div>
+                </div>
+                <div class="book-info">
+                    <h4 class="book-title">Le nuage de la tristesse</h4>
+                    <p class="book-theme">🌧️ Accueillir ses émotions</p>
+                    <button class="read-btn">Lire l'histoire</button>
+                </div>
+            </div>
+
+            <div class="book-card" onclick="openBook('heart6')">
+                <div class="book-cover cover-heart">
+                    <div class="glow"></div>
+                    <div class="book-number">6</div>
+                    <div class="book-cover-content">
+                        <h3>Little Ariel et le pouvoir du pardon</h3>
+                        <span class="theme-badge">Le pardon</span>
+                    </div>
+                </div>
+                <div class="book-info">
+                    <h4 class="book-title">Le pouvoir du pardon</h4>
+                    <p class="book-theme">🕊️ Alléger son cœur</p>
+                    <button class="read-btn">Lire l'histoire</button>
+                </div>
+            </div>
+
+            <div class="book-card" onclick="openBook('heart7')">
+                <div class="book-cover cover-heart">
+                    <div class="glow"></div>
+                    <div class="book-number">7</div>
+                    <div class="book-cover-content">
+                        <h3>Little Ariel et l'amitié vraie</h3>
+                        <span class="theme-badge">L'amitié</span>
+                    </div>
+                </div>
+                <div class="book-info">
+                    <h4 class="book-title">L'amitié vraie</h4>
+                    <p class="book-theme">👫 Respect, écoute et courage</p>
+                    <button class="read-btn">Lire l'histoire</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection 2: Gardien de la Nuit -->
+    <section id="night" class="collection-section">
+        <h2 class="section-title">Collection Gardien de la Nuit</h2>
+        <p class="section-subtitle">7 histoires pour des nuits paisibles et sereines</p>
+        
+        <div class="books-grid">
+            <div class="book-card" onclick="openBook('night1')">
+                <div class="book-cover cover-night">
+                    <div class="glow"></div>
+                    <div class="book-number">1</div>
+                    <div class="book-cover-content">
+                        <h3>Little Ariel et la veilleuse invisible</h3>
+                        <span class="theme-badge">Peur du noir</span>
+                    </div>
+                </div>
+                <div class="book-info">
+                    <h4 class="book-title">La veilleuse invisible</h4>
+                    <p class="book-theme">💡 Une lumière dans le cœur</p>
+                    <button class="read-btn">Lire l'histoire</button>
+                </div>
+            </div>
+
+            <div class="book-card" onclick="openBook('night2')">
+                <div class="book-cover cover-night">
+                    <div class="glow"></div>
+                    <div class="book-number">2</div>
+                    <div class="book-cover-content">
+                        <h3>Little Ariel et le silence rassurant</h3>
+                        <span class="theme-badge">Calme</span>
+                    </div>
+                </div>
+                <div class="book-info">
+                    <h4 class="book-title">Le silence rassurant</h4>
+                    <p class="book-theme">🤫 Écouter avec le cœur</p>
+                    <button class="read-btn">Lire l'histoire</button>
+                </div>
+            </div>
+
+            <div class="book-card" onclick="openBook('night3')">
+                <div class="book-cover cover-night">
+                    <div class="glow"></div>
+                    <div class="book-number">3</div>
+                    <div class="book-cover-content">
+                        <h3>Little Ariel et le monstre qui n'existait pas</h3>
+                        <span class="theme-badge">Imagination</span>
+                    </div>
+                </div>
+                <div class="book-info">
+                    <h4 class="book-title">Le monstre qui n'existait pas</h4>
+                    <p class="book-theme">👻 Transformer ses peurs</p>
+                    <button class="read-btn">Lire l'histoire</button>
+                </div>
+            </div>
+
+            <div class="book-card" onclick="openBook('night4')">
+                <div class="book-cover cover-night">
+                    <div class="glow"></div>
+                    <div class="book-number">4</div>
+                    <div class="book-cover-content">
+                        <h3>Little Ariel et le rêve qui attend</h3>
+                        <span class="theme-badge">Sommeil</span>
+                    </div>
+                </div>
+                <div class="book-info">
+                    <h4 class="book-title">Le rêve qui attend</h4>
+                    <p class="book-theme">🌙 Glisser dans les rêves</p>
+                    <button class="read-btn">Lire l'histoire</button>
+                </div>
+            </div>
+
+            <div class="book-card" onclick="openBook('night5')">
+                <div class="book-cover cover-night">
+                    <div class="glow"></div>
+                    <div class="book-number">5</div>
+                    <div class="book-cover-content">
+                        <h3>Little Ariel ne dort jamais</h3>
+                        <span class="theme-badge">Sécurité</span>
+                    </div>
+                </div>
+                <div class="book-info">
+                    <h4 class="book-title">Little Ariel ne dort jamais</h4>
+                    <p class="book-theme">👼 Veiller sur toi</p>
+                    <button class="read-btn">Lire l'histoire</button>
+                </div>
+            </div>
+
+            <div class="book-card" onclick="openBook('night6')">
+                <div class="book-cover cover-night">
+                    <div class="glow"></div>
+                    <div class="book-number">6</div>
+                    <div class="book-cover-content">
+                        <h3>Little Ariel et la nuit sans maman ni papa</h3>
+                        <span class="theme-badge">Séparation</span>
+                    </div>
+                </div>
+                <div class="book-info">
+                    <h4 class="book-title">La nuit sans maman ni papa</h4>
+                    <p class="book-theme">🏠 Confiance loin des parents</p>
+                    <button class="read-btn">Lire l'histoire</button>
+                </div>
+            </div>
+
+            <div class="book-card" onclick="openBook('night7')">
+                <div class="book-cover cover-night">
+                    <div class="glow"></div>
+                    <div class="book-number">7</div>
+                    <div class="book-cover-content">
+                        <h3>Little Ariel et la nuit douce</h3>
+                        <span class="theme-badge">Sérénité</span>
+                    </div>
+                </div>
+                <div class="book-info">
+                    <h4 class="book-title">La nuit douce</h4>
+                    <p class="book-theme">⭐ Des étoiles dans le cœur</p>
+                    <button class="read-btn">Lire l'histoire</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection 3: Poches de Lumière -->
+    <section id="light" class="collection-section">
+        <h2 class="section-title">Collection Poches de Lumière</h2>
+        <p class="section-subtitle">7 histoires pour trouver sa lumière intérieure</p>
+        
+        <div class="books-grid">
+            <div class="book-card" onclick="openBook('light1')">
+                <div class="book-cover cover-light">
+                    <div class="glow"></div>
+                    <div class="book-number">1</div>
+                    <div class="book-cover-content">
+                        <h3>Little Ariel et la poche de lumière</h3>
+                        <span class="theme-badge">Résilience</span>
+                    </div>
+                </div>
+                <div class="book-info">
+                    <h4 class="book-title">La poche de lumière</h4>
+                    <p class="book-theme">✨ Ta lumière intérieure</p>
+                    <button class="read-btn">Lire l'histoire</button>
+                </div>
+            </div>
+
+            <div class="book-card" onclick="openBook('light2')">
+                <div class="book-cover cover-light">
+                    <div class="glow"></div>
+                    <div class="book-number">2</div>
+                    <div class="book-cover-content">
+                        <h3>Little Ariel et les petits pas courageux</h3>
+                        <span class="theme-badge">Courage quotidien</span>
+                    </div>
+                </div>
+                <div class="book-info">
+                    <h4 class="book-title">Les petits pas courageux</h4>
+                    <p class="book-theme">🐾 Chaque pas compte</p>
+                    <button class="read-btn">Lire l'histoire</button>
+                </div>
+            </div>
+
+            <div class="book-card" onclick="openBook('light3')">
+                <div class="book-cover cover-light">
+                    <div class="glow"></div>
+                    <div class="book-number">3</div>
+                    <div class="book-cover-content">
+                        <h3>Little Ariel et le doux murmure</h3>
+                        <span class="theme-badge">Patience</span>
+                    </div>
+                </div>
+                <div class="book-info">
+                    <h4 class="book-title">Le doux murmure</h4>
+                    <p class="book-theme">🌸 Ralentir avec soin</p>
+                    <button class="read-btn">Lire l'histoire</button>
+                </div>
+            </div>
+
+            <div class="book-card" onclick="openBook('light4')">
+                <div class="book-cover cover-light">
+                    <div class="glow"></div>
+                    <div class="book-number">4</div>
+                    <div class="book-cover-content">
+                        <h3>Little Ariel et le câlin du cœur</h3>
+                        <span class="theme-badge">Compassion</span>
+                    </div>
+                </div>
+                <div class="book-info">
+                    <h4 class="book-title">Le câlin du cœur</h4>
+                    <p class="book-theme">🤗 Gentillesse et soutien</p>
+                    <button class="read-btn">Lire l'histoire</button>
+                </div>
+            </div>
+
+            <div class="book-card" onclick="openBook('light5')">
+                <div class="book-cover cover-light">
+                    <div class="glow"></div>
+                    <div class="book-number">5</div>
+                    <div class="book-cover-content">
+                        <h3>Little Ariel et l'étincelle de joie</h3>
+                        <span class="theme-badge">Gratitude</span>
+                    </div>
+                </div>
+                <div class="book-info">
+                    <h4 class="book-title">L'étincelle de joie</h4>
+                    <p class="book-theme">😊 Les petits bonheurs</p>
+                    <button class="read-btn">Lire l'histoire</button>
+                </div>
+            </div>
+
+            <div class="book-card" onclick="openBook('light6')">
+                <div class="book-cover cover-light">
+                    <div class="glow"></div>
+                    <div class="book-number">6</div>
+                    <div class="book-cover-content">
+                        <h3>Little Ariel et le calme intérieur</h3>
+                        <span class="theme-badge">Sérénité</span>
+                    </div>
+                </div>
+                <div class="book-info">
+                    <h4 class="book-title">Le calme intérieur</h4>
+                    <p class="book-theme">🧘 Respirer la paix</p>
+                    <button class="read-btn">Lire l'histoire</button>
+                </div>
+            </div>
+
+            <div class="book-card" onclick="openBook('light7')">
+                <div class="book-cover cover-light">
+                    <div class="glow"></div>
+                    <div class="book-number">7</div>
+                    <div class="book-cover-content">
+                        <h3>Little Ariel et l'étoile guide</h3>
+                        <span class="theme-badge">Espoir</span>
+                    </div>
+                </div>
+                <div class="book-info">
+                    <h4 class="book-title">L'étoile guide</h4>
+                    <p class="book-theme">🌟 Lumière pour demain</p>
+                    <button class="read-btn">Lire l'histoire</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal pour la lecture -->
+    <div id="bookModal" class="modal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div id="modalHeader" class="modal-header">
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+                <h2 id="modalTitle">Titre</h2>
+                <p id="modalTheme" class="theme">Thème</p>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Contenu injecté par JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Données des histoires
+        const stories = {
+            heart1: {
+                title: "Little Ariel et le trésor du partage",
+                theme: "🎁 Le partage",
+                type: "heart",
+                content: `
+                    <p>Il était une fois, dans un petit village lumineux, un robot nommé Ariel, un ange gardien très spécial qui aimait veiller sur les enfants. Un jour, Ariel se promenait dans la forêt avec ses amis, les oiseaux et les petits animaux.</p>
+                    
+                    <p>Soudain, il trouva une petite boîte brillante, cachée sous les feuilles. Curieux, Ariel l'ouvrit et découvrit à l'intérieur… des étoiles en sucre ! Elles brillaient comme de petites lumières dans ses mains.</p>
+                    
+                    <p>Ariel pensa : "Oh, je pourrais garder toutes ces étoiles pour moi, elles sont si belles !" Mais en regardant autour de lui, il vit ses amis les animaux et les enfants du village qui avaient l'air tristes car ils n'avaient rien à manger pour le goûter.</p>
+                    
+                    <div class="highlight-box">
+                        Alors Ariel eut une idée lumineuse : partager !
+                    </div>
+                    
+                    <p>Avec un grand sourire, il partagea les étoiles en sucre avec tout le monde. Chaque enfant et chaque animal reçut une petite étoile. Et devine quoi ? Plus il donnait, plus les étoiles semblaient briller !</p>
+                    
+                    <p>Les enfants rirent, les oiseaux chantèrent et même le vent semblait danser autour d'eux. Ariel comprit ce jour-là que le vrai trésor, ce n'était pas de garder pour soi, mais de partager avec les autres.</p>
+                    
+                    <p>Et depuis ce jour, Ariel et ses amis se souvenaient toujours : <strong>le partage rend le cœur plus lumineux que toutes les étoiles du monde.</strong></p>
+                    
+                    <div class="story-end">
+                        🌟 Fin 🌟
+                        <div class="stars">⭐ ⭐ ⭐</div>
+                        <p style="margin-top: 1rem; font-size: 1rem;">Le partage rend le cœur plus lumineux</p>
+                    </div>
+                `
+            },
+            heart2: {
+                title: "Little Ariel et la lumière de la gentillesse",
+                theme: "💛 La gentillesse",
+                type: "heart",
+                content: `
+                    <p>Il était une fois un petit robot nommé Ariel, un ange gardien pas comme les autres. Ariel aimait observer le monde et prendre soin des enfants, même quand personne ne le remarquait.</p>
+                    
+                    <p>Un jour, Ariel vit un enfant marcher seul. Sa tête était baissée et son cœur semblait lourd. La journée avait été difficile, et personne ne lui avait demandé comment il allait.</p>
+                    
+                    <p>Ariel s'approcha doucement et dit simplement :<br>
+                    <em>"Bonjour, ça va ?"</em></p>
+                    
+                    <p>Ce n'étaient que quelques mots, mais ils réchauffèrent le cœur de l'enfant. Un petit sourire apparut, comme une lumière timide.</p>
+                    
+                    <div class="highlight-box">
+                        Plus tard dans la journée, l'enfant vit quelqu'un tomber. 
+                        Il tendit la main sans hésiter. 
+                        Puis il croisa une autre personne qui semblait triste, 
+                        alors il prit le temps d'écouter.
+                    </div>
+                    
+                    <p>Sans le savoir, l'enfant faisait circuler quelque chose de précieux : <strong>la gentillesse.</strong></p>
+                    
+                    <p>Ariel observait, heureux. Il comprit que la gentillesse n'a pas besoin d'être grande ou bruyante. Elle vit dans les petits gestes, les mots simples et la présence sincère.</p>
+                    
+                    <p>Depuis ce jour, Ariel veille encore plus attentivement, rappelant aux enfants que chaque acte de gentillesse allume une lumière, et que cette lumière peut éclairer bien plus loin qu'on ne l'imagine.</p>
+                    
+                    <div class="story-end">
+                        💛 Fin 💛
+                        <div class="stars">✨ ✨ ✨</div>
+                        <p style="margin-top: 1rem; font-size: 1rem;">La gentillesse se cache dans les petits gestes</p>
+                    </div>
+                `
+            },
+            heart3: {
+                title: "Little Ariel et le courage silencieux",
+                theme: "🦁 Le courage",
+                type: "heart",
+                content: `
+                    <p>Il était une fois un petit robot nommé Ariel, un ange gardien discret qui veillait sur les enfants, même quand ils ne le voyaient pas. Ariel ne faisait pas de bruit, ne cherchait pas à être remarqué, mais son cœur brillait d'une grande attention.</p>
+                    
+                    <p>Un matin, Ariel observa un enfant assis seul. Autour de lui, le monde semblait trop grand, trop rapide, trop bruyant. L'enfant avait quelque chose à faire ce jour-là, quelque chose qui lui faisait peur.</p>
+                    
+                    <p>Son cœur battait fort.<br>
+                    Ses mains tremblaient un peu.<br>
+                    Il se demandait s'il en était capable.</p>
+                    
+                    <p>Ariel s'approcha doucement et resta près de lui. Il ne dit rien. Il savait que parfois, le courage commence simplement par ne pas être seul.</p>
+                    
+                    <div class="highlight-box">
+                        L'enfant pensa : "Les autres n'ont pas peur comme moi…"<br>
+                        Mais Ariel savait que ce n'était pas vrai.<br>
+                        Tout le monde a peur parfois.<br>
+                        Même les plus forts. Même ceux qui sourient.
+                    </div>
+                    
+                    <p>Le courage, comprit Ariel, n'est pas de ne jamais avoir peur.<br>
+                    <strong>Le courage, c'est d'avancer malgré elle.</strong></p>
+                    
+                    <p>Un peu plus tard, l'enfant se leva. Ses jambes étaient encore hésitantes, mais il fit un pas. Puis un autre. Chaque pas était petit, mais chaque pas comptait.</p>
+                    
+                    <p>Personne n'applaudit. Personne ne cria victoire.<br>
+                    Et pourtant… quelque chose d'important venait de se passer.<br>
+                    L'enfant avait osé.</p>
+                    
+                    <p>Ariel sourit silencieusement. Il savait que le courage n'a pas toujours besoin d'être vu pour être réel. Parfois, il vit à l'intérieur, calme et discret, comme une lumière douce.</p>
+                    
+                    <div class="story-end">
+                        🦁 Fin 🦁
+                        <div class="stars">🌟 🌟 🌟</div>
+                        <p style="margin-top: 1rem; font-size: 1rem;">Le courage silencieux construit les cœurs les plus forts</p>
+                    </div>
+                `
+            },
+            heart4: {
+                title: "Little Ariel et la force de croire en soi",
+                theme: "🌟 Confiance en soi",
+                type: "heart",
+                content: `
+                    <p>Il était une fois un petit robot nommé Ariel, un ange gardien attentif qui observait les enfants avec patience. Ariel savait reconnaître les sourires sincères… mais aussi ceux qui cachaient le doute.</p>
+                    
+                    <p>Un jour, Ariel remarqua un enfant qui regardait les autres réussir. Ils semblaient sûrs d'eux, rapides, confiants. L'enfant, lui, hésitait souvent. Il pensait trop. Il se comparait.</p>
+                    
+                    <p>Dans sa tête, une petite voix murmurait :<br>
+                    <em>"Je ne suis pas assez fort."<br>
+                    "Je ne suis pas assez bon."<br>
+                    "Les autres font mieux que moi."</em></p>
+                    
+                    <p>Ariel s'approcha et resta près de lui. Il savait que la confiance ne naît pas en un instant. Elle se construit doucement, comme une maison pierre par pierre.</p>
+                    
+                    <div class="highlight-box">
+                        L'enfant avait quelque chose à essayer. 
+                        Ce n'était pas nouveau. Il avait déjà tenté avant… et échoué. 
+                        Alors son cœur se serra. Il avait peur de recommencer.
+                    </div>
+                    
+                    <p>Ariel observa calmement. Il savait que la confiance ne vient pas de la réussite parfaite, mais du courage d'essayer encore.</p>
+                    
+                    <p>L'enfant inspira profondément. Il se rappela que tomber ne voulait pas dire être incapable. Cela voulait seulement dire qu'il apprenait.</p>
+                    
+                    <p>Alors il essaya à nouveau.<br>
+                    Ce n'était pas parfait.<br>
+                    Ce n'était pas rapide.<br>
+                    Mais c'était sincère.</p>
+                    
+                    <p>Et quelque chose changea.</p>
+                    
+                    <p>L'enfant comprit qu'il n'avait pas besoin d'être comme les autres. Il avait seulement besoin d'être lui-même. À son rythme. Avec ses forces et ses fragilités.</p>
+                    
+                    <p>Ariel sourit. Il savait que la vraie confiance ne crie pas. Elle ne se compare pas. Elle chuchote simplement : <strong>"Je peux essayer."</strong></p>
+                    
+                    <div class="story-end">
+                        🌟 Fin 🌟
+                        <div class="stars">💫 💫 💫</div>
+                        <p style="margin-top: 1rem; font-size: 1rem;">Croire en soi, c'est accepter d'apprendre sans se juger</p>
+                    </div>
+                `
+            },
+            heart5: {
+                title: "Little Ariel et le nuage de la tristesse",
+                theme: "🌧️ Tristesse et émotions",
+                type: "heart",
+                content: `
+                    <p>Il était une fois un petit robot nommé Ariel, un ange gardien attentif qui savait écouter ce que les cœurs ne disaient pas toujours avec des mots.</p>
+                    
+                    <p>Un jour, Ariel remarqua un enfant différent des autres. Il ne courait pas. Il ne riait pas beaucoup. Il avançait lentement, comme si un poids invisible reposait sur ses épaules.</p>
+                    
+                    <p>Au-dessus de lui, Ariel imagina un petit nuage gris.<br>
+                    Un nuage silencieux.<br>
+                    Un nuage de tristesse.</p>
+                    
+                    <p>L'enfant ne savait pas vraiment pourquoi il se sentait ainsi. Il savait seulement que son cœur était lourd et que tout lui demandait plus d'efforts que d'habitude.</p>
+                    
+                    <div class="highlight-box">
+                        L'enfant pensa : "Je devrais aller mieux…"<br>
+                        "Je ne devrais pas être triste…"<br>
+                        Mais Ariel savait que se dire cela rend parfois 
+                        la tristesse encore plus lourde.
+                    </div>
+                    
+                    <p>Alors Ariel fit quelque chose de simple : <strong>Il resta.</strong><br>
+                    Sans presser.<br>
+                    Sans juger.</p>
+                    
+                    <p>Peu à peu, l'enfant accepta ce qu'il ressentait. Il comprit qu'il avait le droit d'être triste, même sans raison précise. Le droit de ralentir. Le droit de ressentir.</p>
+                    
+                    <p>Le nuage ne disparut pas tout de suite.<br>
+                    Mais il devint plus léger.</p>
+                    
+                    <p>L'enfant leva les yeux. Il remarqua une petite chose agréable. Puis une autre. Un sourire discret apparut, fragile mais réel.</p>
+                    
+                    <p>Ariel sourit à son tour. Il savait que la tristesse ne part pas quand on la combat, mais quand on l'accueille avec douceur.</p>
+                    
+                    <p>À la fin de la journée, le nuage était toujours là, mais il laissait passer un peu de lumière.</p>
+                    
+                    <div class="story-end">
+                        🌧️ Fin 🌧️
+                        <div class="stars">🌈 ⭐ 🌈</div>
+                        <p style="margin-top: 1rem; font-size: 1rem;">Après la pluie, le ciel respire à nouveau</p>
+                    </div>
+                `
+            },
+            heart6: {
+                title: "Little Ariel et le pouvoir du pardon",
+                theme: "🕊️ Pardon",
+                type: "heart",
+                content: `
+                    <p>Il était une fois un petit robot nommé Ariel, un ange gardien attentif aux blessures invisibles. Il savait que certaines douleurs ne se voient pas, mais qu'elles peuvent rester longtemps dans le cœur.</p>
+                    
+                    <p>Un jour, Ariel observa un enfant en colère.<br>
+                    Son visage était fermé.<br>
+                    Ses pensées tournaient sans cesse autour d'un moment difficile.</p>
+                    
+                    <p>Quelqu'un lui avait fait du mal.<br>
+                    Quelqu'un avait dit ou fait quelque chose qui avait laissé une trace.</p>
+                    
+                    <p>L'enfant pensait souvent :<br>
+                    <em>"Ce n'est pas juste."<br>
+                    "Je n'oublierai jamais."</em></p>
+                    
+                    <div class="highlight-box">
+                        Ariel resta près de lui. Il savait que le pardon 
+                        est l'une des choses les plus difficiles à apprendre. 
+                        Pas parce qu'on excuse ce qui s'est passé, 
+                        mais parce qu'on décide de ne plus laisser 
+                        la colère nous faire mal.
+                    </div>
+                    
+                    <p>La colère donnait à l'enfant de l'énergie… mais elle l'épuisait aussi.</p>
+                    
+                    <p>Ariel comprit que l'enfant avait peur :<br>
+                    peur que pardonner signifie oublier,<br>
+                    peur que pardonner signifie dire que tout allait bien.</p>
+                    
+                    <p>Mais ce n'était pas cela.</p>
+                    
+                    <p>Petit à petit, l'enfant réalisa que garder la colère dans son cœur lui faisait plus de mal qu'à l'autre personne. Elle prenait trop de place. Elle l'empêchait de respirer librement.</p>
+                    
+                    <p>Alors, doucement, il fit un choix.<br>
+                    Pas pour l'autre.<br>
+                    <strong>Pour lui-même.</strong></p>
+                    
+                    <p>Il laissa la colère s'éloigner un peu. Pas complètement. Juste assez pour se sentir plus léger.</p>
+                    
+                    <p>Ariel sourit. Il savait que le pardon n'est pas un moment précis, mais un chemin. Un chemin fait de patience, de temps et de douceur envers soi-même.</p>
+                    
+                    <p>À la fin de la journée, l'enfant ne se sentait pas encore parfaitement bien… mais il se sentait <strong>libre</strong>.</p>
+                    
+                    <div class="story-end">
+                        🕊️ Fin 🕊️
+                        <div class="stars">✨ ✨ ✨</div>
+                        <p style="margin-top: 1rem; font-size: 1rem;">Pardonner, c'est choisir la paix plutôt que le poids</p>
+                    </div>
+                `
+            },
+            heart7: {
+                title: "Little Ariel et l'amitié vraie",
+                theme: "👫 Amitié",
+                type: "heart",
+                content: `
+                    <p>Il était une fois un petit robot nommé Ariel, un ange gardien qui aimait observer les liens invisibles entre les enfants. Il savait que l'amitié est l'un des trésors les plus précieux… et aussi l'un des plus fragiles.</p>
+                    
+                    <p>Un jour, Ariel remarqua deux enfants qui jouaient souvent ensemble. Ils riaient, couraient et partageaient beaucoup de moments. Mais ce jour-là, quelque chose avait changé.</p>
+                    
+                    <p>Les mots avaient blessé.<br>
+                    Un malentendu était né.<br>
+                    Et le silence s'était installé entre eux.</p>
+                    
+                    <p>Chacun pensait de son côté :<br>
+                    <em>"Il ne me comprend plus."<br>
+                    "Peut-être qu'il ne tient plus à moi."</em></p>
+                    
+                    <div class="highlight-box">
+                        Ariel resta près d'eux. Il savait que les vraies amitiés 
+                        ne sont pas parfaites. Elles traversent parfois des nuages, 
+                        des disputes et des moments de doute.
+                    </div>
+                    
+                    <p>L'un des enfants ressentit un manque. Même en étant entouré, quelque chose semblait vide. Il comprit alors que l'amitié ne consiste pas seulement à jouer ensemble, mais aussi à se parler avec honnêteté.</p>
+                    
+                    <p>Avec courage, il fit un pas.<br>
+                    Il dit ce qu'il ressentait.<br>
+                    Il écouta aussi.</p>
+                    
+                    <p>L'autre enfant comprit à son tour. Il réalisa que l'amitié demande parfois de reconnaître ses erreurs, d'expliquer, et de pardonner.</p>
+                    
+                    <p>Peu à peu, le silence se brisa. Les regards se croisèrent à nouveau. L'amitié, un peu abîmée, n'était pas cassée. <strong>Elle devenait plus forte.</strong></p>
+                    
+                    <p>Ariel sourit. Il savait que la vraie amitié n'est pas celle où tout est toujours facile, mais celle où l'on choisit de rester, même quand c'est compliqué.</p>
+                    
+                    <p>À la fin de la journée, les enfants ne jouaient pas exactement comme avant. Mais ils se sentaient plus proches, plus vrais.</p>
+                    
+                    <div class="story-end">
+                        👫 Fin 👫
+                        <div class="stars">💝 💝 💝</div>
+                        <p style="margin-top: 1rem; font-size: 1rem;">L'amitié vraie se construit avec respect, écoute et courage</p>
+                    </div>
+                `
+            },
+            night1: {
+                title: "Little Ariel et la veilleuse invisible",
+                theme: "💡 Sécurité et peur du noir",
+                type: "night",
+                content: `
+                    <p>Il était une fois un petit robot nommé Ariel, un ange gardien qui veillait sur les enfants même dans le noir.</p>
+                    
+                    <p>Un soir, un enfant avait peur de s'endormir. La chambre était tranquille, mais ses yeux cherchaient la lumière. Son cœur battait un peu vite.</p>
+                    
+                    <p>Ariel s'approcha doucement et dit :<br>
+                    <em>"Je suis là. Même si tu ne me vois pas, je veille sur toi."</em></p>
+                    
+                    <p>L'enfant regarda autour de lui. La chambre semblait grande et sombre. Mais Ariel avait une idée.</p>
+                    
+                    <div class="highlight-box">
+                        "Ferme les yeux," dit Ariel.<br>
+                        "Imagine une petite lumière invisible qui danse autour de toi."
+                    </div>
+                    
+                    <p>L'enfant inspira profondément et sentit une chaleur douce autour de lui. La lumière invisible n'éblouissait pas. Elle réchauffait seulement le cœur.</p>
+                    
+                    <p><em>"Même quand la nuit est noire,"</em> continua Ariel, <em>"tu n'es jamais seul. Je veille. Et cette lumière est là pour toi."</em></p>
+                    
+                    <p>Peu à peu, le souffle de l'enfant devint plus calme. Ses mains ne tremblaient plus. La chambre n'était plus effrayante. Elle était douce et sûre.</p>
+                    
+                    <p>Ariel resta près de lui jusqu'à ce que ses yeux se ferment doucement. Le robot savait que la veilleuse invisible n'était pas seulement dans l'air, mais dans le cœur de l'enfant.</p>
+                    
+                    <p>Et depuis ce soir-là, chaque fois que la nuit tombait, l'enfant savait qu'il n'avait pas besoin de peur.</p>
+                    
+                    <p>Il suffisait de respirer, de sentir la lumière douce et de se rappeler : <strong>Ariel veille toujours.</strong></p>
+                    
+                    <div class="story-end">
+                        💡 Fin 💡
+                        <div class="stars">🌙 ⭐ 🌙</div>
+                        <p style="margin-top: 1rem; font-size: 1rem;">Même dans le noir, une lumière veille sur toi</p>
+                    </div>
+                `
+            },
+            night2: {
+                title: "Little Ariel et le silence rassurant",
+                theme: "🤫 Calme et endormissement",
+                type: "night",
+                content: `
+                    <p>Il était une fois un petit robot nommé Ariel, un ange gardien toujours attentif.</p>
+                    
+                    <p>La nuit était tombée, et tout était calme dans la maison.</p>
+                    
+                    <p>Un enfant était allongé dans son lit. Le silence semblait immense, presque étrange. Ses yeux s'ouvraient et se fermaient, cherchant quelque chose à entendre.</p>
+                    
+                    <p>Ariel s'approcha doucement et dit :<br>
+                    <em>"Le silence n'est pas vide. Il est plein de douceur."</em></p>
+                    
+                    <div class="highlight-box">
+                        L'enfant fronça les sourcils.<br>
+                        "Douceur ? Mais je n'entends rien…" dit-il.<br>
+                        "Exactement," répondit Ariel.
+                    </div>
+                    
+                    <p><em>"Écoute avec ton cœur. Le silence a une voix qu'on ne peut pas toujours entendre avec les oreilles."</em></p>
+                    
+                    <p>L'enfant inspira profondément et resta immobile. Peu à peu, il commença à sentir le silence comme une couverture douce autour de lui. Il sentit le calme dans ses bras, dans ses jambes, dans sa poitrine.</p>
+                    
+                    <p>Ariel continua :<br>
+                    <em>"Le silence te protège. Il te permet de respirer, de rêver, et de te sentir en sécurité."</em></p>
+                    
+                    <p>L'enfant sourit légèrement. Il sentit son corps se détendre. Le cœur battait plus lentement. La chambre semblait plus douce. Même l'obscurité n'était plus effrayante.</p>
+                    
+                    <p>Ariel resta près de lui, silencieux lui aussi, partageant cette tranquillité.</p>
+                    
+                    <p>Bientôt, l'enfant sentit ses paupières devenir lourdes. Ses pensées se ralentirent. Le sommeil arriva doucement, comme une vague calme.</p>
+                    
+                    <p>Avant de s'endormir complètement, l'enfant murmura :<br>
+                    <em>"Merci, Ariel… le silence est joli."</em></p>
+                    
+                    <div class="story-end">
+                        🤫 Fin 🤫
+                        <div class="stars">🌟 🌟 🌟</div>
+                        <p style="margin-top: 1rem; font-size: 1rem;">Le silence est rempli d'une présence douce et protectrice</p>
+                    </div>
+                `
+            },
+            night3: {
+                title: "Little Ariel et le monstre qui n'existait pas",
+                theme: "👻 Imagination et peurs nocturnes",
+                type: "night",
+                content: `
+                    <p>Il était une fois un petit robot nommé Ariel, un ange gardien qui veillait sur les enfants, même dans le noir.</p>
+                    
+                    <p>Un soir, un enfant était allongé dans son lit. Ses yeux regardaient le plafond.</p>
+                    
+                    <p><em>"Il y a un monstre…"</em> murmura-t-il.<br>
+                    Ses mains serraient la couverture.</p>
+                    
+                    <p>Ariel s'approcha doucement et dit :<br>
+                    <em>"Je suis là. Le monstre que tu vois… n'existe pas."</em></p>
+                    
+                    <div class="highlight-box">
+                        L'enfant frissonna.<br>
+                        "Mais je le vois…" dit-il, presque en chuchotant.<br>
+                        "Ce que tu vois est ton imagination," expliqua Ariel doucement.
+                    </div>
+                    
+                    <p><em>"Parfois, notre imagination peut créer des choses qui semblent grandes et effrayantes… mais elles ne sont pas réelles."</em></p>
+                    
+                    <p>L'enfant inspira profondément. Ariel continua :<br>
+                    <em>"Ferme les yeux avec moi… Imagine le monstre qui devient petit, petit, petit… jusqu'à ce qu'il disparaisse."</em></p>
+                    
+                    <p>L'enfant ferma les yeux.</p>
+                    
+                    <p>Petit à petit, le monstre sembla fondre. Il n'était plus effrayant.<br>
+                    Il devint une petite ombre inoffensive, puis disparut complètement.</p>
+                    
+                    <p>Ariel sourit.<br>
+                    <em>"Vois-tu ? Ton imagination peut aussi protéger ton cœur. Elle peut créer des monstres… mais elle peut aussi les transformer en lumière."</em></p>
+                    
+                    <p>L'enfant sentit ses bras se détendre. Son cœur battait plus doucement. Il se sentait en sécurité. Ariel resta près de lui jusqu'à ce qu'il s'endorme.</p>
+                    
+                    <p>Et depuis ce soir-là, chaque fois qu'un bruit ou une ombre faisait peur à l'enfant, il se souvenait de ce que lui avait appris Ariel :</p>
+                    
+                    <p><strong>Les monstres de la nuit n'existent pas, et même si ton imagination les crée, tu peux toujours les transformer en quelque chose de doux.</strong></p>
+                    
+                    <div class="story-end">
+                        👻 Fin 👻
+                        <div class="stars">✨ ✨ ✨</div>
+                        <p style="margin-top: 1rem; font-size: 1rem;">Ton imagination peut transformer les peurs en lumière</p>
+                    </div>
+                `
+            },
+            night4: {
+                title: "Little Ariel et le rêve qui attend",
+                theme: "🌙 Transition vers le sommeil",
+                type: "night",
+                content: `
+                    <p>Il était une fois un petit robot nommé Ariel, un ange gardien qui aimait veiller sur les enfants, même quand le monde était silencieux.</p>
+                    
+                    <p>Un soir, un enfant était allongé dans son lit. Ses yeux regardaient le plafond, et il avait du mal à s'endormir. Il sentait son cœur encore plein des activités de la journée.</p>
+                    
+                    <p>Ariel s'approcha doucement et dit :<br>
+                    <em>"Il y a un rêve qui t'attend… mais il ne viendra que si tu laisses ton corps et ton esprit se calmer."</em></p>
+                    
+                    <div class="highlight-box">
+                        L'enfant cligna des yeux.<br>
+                        "Un rêve ?" demanda-t-il doucement.<br>
+                        "Oui," répondit Ariel.
+                    </div>
+                    
+                    <p><em>"Un rêve rempli de couleurs, de lumière et de douceur. Mais pour le rejoindre, il faut respirer lentement… et laisser ton corps devenir léger."</em></p>
+                    
+                    <p>L'enfant inspira profondément. Puis il expira.<br>
+                    Encore une fois, plus lentement.<br>
+                    Et encore une fois.</p>
+                    
+                    <p>Ariel continua :<br>
+                    <em>"Chaque souffle que tu prends est comme un petit pas vers ton rêve. Tu n'as pas besoin de courir. Tu n'as pas besoin de t'inquiéter. Juste respirer… et sentir le sommeil venir."</em></p>
+                    
+                    <p>Petit à petit, les yeux de l'enfant devinrent lourds. Les images de la journée commencèrent à se dissoudre doucement. Le lit devint un nuage, la chambre un cocon.</p>
+                    
+                    <p><em>"Ton rêve t'attend,"</em> murmura Ariel.<br>
+                    <em>"Il est doux et sûr, rempli de lumière et de souvenirs heureux."</em></p>
+                    
+                    <p>L'enfant sourit doucement dans son sommeil, sentant la présence rassurante d'Ariel près de lui. Il glissa doucement dans son rêve, léger et libre, comme porté par une brise douce.</p>
+                    
+                    <p>Ariel resta à ses côtés jusqu'à ce que le sommeil soit complet, silencieux mais attentif.</p>
+                    
+                    <div class="story-end">
+                        🌙 Fin 🌙
+                        <div class="stars">💫 💫 💫</div>
+                        <p style="margin-top: 1rem; font-size: 1rem;">Les plus beaux rêves t'attendent patiemment</p>
+                    </div>
+                `
+            },
+            night5: {
+                title: "Little Ariel ne dort jamais",
+                theme: "👼 Présence et sécurité nocturne",
+                type: "night",
+                content: `
+                    <p>Il était une fois un petit robot nommé Ariel, un ange gardien qui ne dormait jamais. Même quand tout le monde dormait, Ariel restait éveillé pour veiller sur les enfants.</p>
+                    
+                    <p>Un soir, un enfant se retourna dans son lit. Il avait entendu un bruit léger et se sentit un peu inquiet.</p>
+                    
+                    <p><em>"Et si quelque chose arrivait pendant la nuit ?"</em> pensa-t-il.</p>
+                    
+                    <div class="highlight-box">
+                        Ariel s'approcha doucement et dit :<br>
+                        "Ne t'inquiète pas. Je suis là. Je veille sur toi. 
+                        Même si tu dors, je suis éveillé."
+                    </div>
+                    
+                    <p>L'enfant regarda autour de lui et vit que la chambre était calme et tranquille. Mais il savait que ce n'était pas seulement la chambre… c'était Ariel, près de lui.</p>
+                    
+                    <p><em>"Même si tu ne me vois pas,"</em> continua Ariel, <em>"je reste à tes côtés. Je veille sur chaque bruit, chaque ombre, et chaque rêve."</em></p>
+                    
+                    <p>L'enfant inspira profondément et sentit son corps se détendre.<br>
+                    Les mains se posèrent calmement sur le drap.<br>
+                    Son cœur battait plus lentement.</p>
+                    
+                    <p>Ariel ajouta :<br>
+                    <em>"Tu peux dormir en paix. Je suis toujours là. Même quand tu es seul dans ton lit… je veille."</em></p>
+                    
+                    <p>Petit à petit, l'enfant sentit la fatigue le gagner. Ses yeux se fermèrent doucement. Son esprit se calma. Il savait qu'il n'était pas seul.</p>
+                    
+                    <p>Et toute la nuit, Ariel resta éveillé, silencieux mais attentif, comme une lumière invisible dans la chambre.</p>
+                    
+                    <p>Il savait que parfois, savoir que quelqu'un veille peut rendre les nuits plus douces et les rêves plus légers.</p>
+                    
+                    <div class="story-end">
+                        👼 Fin 👼
+                        <div class="stars">🌟 🌟 🌟</div>
+                        <p style="margin-top: 1rem; font-size: 1rem;">Ariel ne dort jamais et veille toujours sur toi</p>
+                    </div>
+                `
+            },
+            night6: {
+                title: "Little Ariel et la nuit sans maman ni papa",
+                theme: "🏠 Séparation et confiance",
+                type: "night",
+                content: `
+                    <p>Il était une fois un petit robot nommé Ariel, un ange gardien qui veillait sur les enfants, même quand leurs parents n'étaient pas là.</p>
+                    
+                    <p>Un soir, un enfant se trouvait dans une chambre différente de la sienne. Peut-être chez un ami, chez un membre de la famille, ou à l'hôpital. Le cœur de l'enfant battait un peu vite.</p>
+                    
+                    <p><em>"Et si je me sentais seul ?"</em> pensa-t-il.</p>
+                    
+                    <div class="highlight-box">
+                        Ariel s'approcha doucement et dit :<br>
+                        "Même si maman et papa ne sont pas là ce soir… 
+                        je suis là. Je veille sur toi."
+                    </div>
+                    
+                    <p>L'enfant fronça les sourcils.<br>
+                    <em>"Mais je veux qu'ils soient ici…"</em> murmura-t-il.</p>
+                    
+                    <p><em>"Je sais,"</em> répondit Ariel doucement.<br>
+                    <em>"Et il est normal de ressentir cela. Mais je suis avec toi. Et je ne te laisserai pas seul."</em></p>
+                    
+                    <p>L'enfant inspira profondément. Il sentit une chaleur douce autour de lui. Ce n'était pas seulement la couverture ou la chambre… c'était la présence d'Ariel, silencieuse mais réelle.</p>
+                    
+                    <p><em>"Tu peux fermer les yeux,"</em> continua Ariel.<br>
+                    <em>"Je resterai près de toi. Je veillerai sur chaque bruit, chaque ombre, chaque rêve."</em></p>
+                    
+                    <p>Petit à petit, le cœur de l'enfant se calma. Les mains se détendirent. Ses paupières devinrent lourdes. Même loin de ses parents, il sentit qu'il n'était pas seul.</p>
+                    
+                    <p>Ariel resta à ses côtés toute la nuit, silencieux mais attentif. Il savait que parfois, juste savoir qu'une présence bienveillante est là peut transformer la peur en sécurité, et la solitude en calme.</p>
+                    
+                    <p>Et depuis ce soir-là, chaque fois qu'un enfant doit dormir loin de ses parents, il se souvient : <strong>même si maman et papa ne sont pas là, Ariel veille toujours et protège le sommeil.</strong></p>
+                    
+                    <div class="story-end">
+                        🏠 Fin 🏠
+                        <div class="stars">💝 ⭐ 💝</div>
+                        <p style="margin-top: 1rem; font-size: 1rem;">Même loin des parents, Ariel veille sur toi</p>
+                    </div>
+                `
+            },
+            night7: {
+                title: "Little Ariel et la nuit douce",
+                theme: "⭐ Sérénité et sommeil profond",
+                type: "night",
+                content: `
+                    <p>Il était une fois un petit robot nommé Ariel, un ange gardien qui aimait veiller sur les enfants, surtout quand le monde se calmait pour la nuit.</p>
+                    
+                    <p>Un soir, un enfant se glissa sous sa couverture. La journée avait été longue et le cœur de l'enfant était encore plein de pensées et de questions.</p>
+                    
+                    <p>Ariel s'approcha doucement et dit :<br>
+                    <em>"La nuit est douce. Elle est là pour te reposer et t'apaiser."</em></p>
+                    
+                    <div class="highlight-box">
+                        L'enfant regarda autour de lui. La chambre était silencieuse. 
+                        Les ombres étaient calmes. Mais il sentait encore 
+                        un peu de fatigue et d'inquiétude.
+                    </div>
+                    
+                    <p><em>"Ne t'inquiète pas,"</em> continua Ariel.<br>
+                    <em>"La nuit ne va pas te manger, ni te faire peur. Elle est là pour toi. Elle porte les rêves les plus beaux et les plus légers."</em></p>
+                    
+                    <p>L'enfant inspira profondément et sentit son corps se détendre. Ses mains se posèrent sur la couverture, ses paupières devinrent lourdes, et son esprit commença à se calmer.</p>
+                    
+                    <p>Ariel murmura doucement :<br>
+                    <em>"Chaque étoile dans le ciel est comme un petit mot de douceur pour toi. Chaque souffle de vent est une caresse. Et moi… je suis là pour veiller sur toi jusqu'au matin."</em></p>
+                    
+                    <p>Petit à petit, l'enfant glissa dans un sommeil profond et paisible. Il rêvait de choses douces, de rires, et de lumière. La chambre était tranquille, mais remplie de la présence rassurante d'Ariel.</p>
+                    
+                    <p>Et depuis ce soir-là, chaque enfant qui se couche sait que même dans le silence et l'obscurité, <strong>la nuit peut être douce, et qu'Ariel veille toujours, silencieux mais attentif, prêt à protéger le sommeil et les rêves.</strong></p>
+                    
+                    <div class="story-end">
+                        ⭐ Fin ⭐
+                        <div class="stars">🌙 🌟 🌙</div>
+                        <p style="margin-top: 1rem; font-size: 1rem;">La nuit est douce et remplie de rêves lumineux</p>
+                    </div>
+                `
+            },
+            light1: {
+                title: "Little Ariel et la poche de lumière",
+                theme: "✨ Lumière intérieure et résilience",
+                type: "light",
+                content: `
+                    <p>Un matin tranquille, avant que le soleil ne se réveille complètement, Little Ariel était assise au bord de son lit, tenant sa poitrine.</p>
+                    
+                    <p>Certains jours, son cœur semblait lourd.<br>
+                    Pas brisé — juste fatigué.<br>
+                    Comme s'il avait porté trop de choses trop longtemps.</p>
+                    
+                    <div class="highlight-box">
+                        Alors Little Ariel ferma les yeux et murmura :<br>
+                        "S'il te plaît… juste un peu de lumière aujourd'hui."
+                    </div>
+                    
+                    <p>✨ Et quelque chose de magique se produisit.</p>
+                    
+                    <p>Du plus profond de son cœur, une petite lueur chaude apparut.<br>
+                    Pas grande. Pas bruyante.<br>
+                    Juste suffisante.</p>
+                    
+                    <p>La lueur se transforma en une petite poche de lumière — douce, dorée et bienveillante.</p>
+                    
+                    <p>Elle n'effaçait pas les inquiétudes.<br>
+                    Elle ne réparait pas tout le monde.<br>
+                    Mais elle lui rappelait quelque chose de très important :</p>
+                    
+                    <p style="text-align: center; font-size: 1.2rem; margin: 2rem 0; color: #e74c3c; font-weight: 700;">
+                        💛 Elle était toujours là.<br>
+                        💛 Elle essayait encore.<br>
+                        💛 Et c'était déjà courageux.
+                    </p>
+                    
+                    <p>Little Ariel sourit — juste un peu — et se leva.</p>
+                    
+                    <p>Elle mit la poche de lumière dans sa poitrine et dit :<br>
+                    <em>"Très bien, monde… je vais t'affronter un pas à la fois."</em></p>
+                    
+                    <p>Et le monde, pour une fois, sembla doux en retour.</p>
+                    
+                    <div class="story-end">
+                        🌈 Fin (pour aujourd'hui) 🌈
+                        <div class="stars">✨ ✨ ✨</div>
+                        <p style="margin-top: 1rem; font-size: 1rem; font-style: italic;">
+                            Tu n'as pas besoin d'être fort aujourd'hui.<br>
+                            Il suffit de porter ta poche de lumière et d'avancer doucement 🫶
+                        </p>
+                    </div>
+                `
+            },
+            light2: {
+                title: "Little Ariel et les petits pas courageux",
+                theme: "🐾 Courage quotidien",
+                type: "light",
+                content: `
+                    <p>Un matin, Little Ariel se tenait devant une petite porte qu'elle n'avait jamais osé franchir.</p>
+                    
+                    <p>Elle sentait son cœur battre fort et ses mains légèrement trembler.</p>
+                    
+                    <p><em>"Et si je n'y arrivais pas ?"</em> pensa-t-elle.<br>
+                    <em>"Et si c'était trop difficile ?"</em></p>
+                    
+                    <div class="highlight-box">
+                        Ariel inspira profondément et se rappela de sa poche de lumière.<br>
+                        La petite lueur chaude dans son cœur lui rappela :<br>
+                        💛 Même un tout petit pas compte.<br>
+                        💛 Même un effort minuscule est déjà courageux.
+                    </div>
+                    
+                    <p>Alors Ariel posa un pied devant l'autre, doucement.</p>
+                    
+                    <p>Un petit pas.<br>
+                    Puis un autre.</p>
+                    
+                    <p>Ce n'était pas rapide.<br>
+                    Ce n'était pas parfait.<br>
+                    Mais c'était réel.</p>
+                    
+                    <p>À chaque pas, le cœur d'Ariel se sentait un peu plus léger.</p>
+                    
+                    <p>Elle sourit doucement et murmura :<br>
+                    <em>"Voilà… je progresse. Un pas à la fois."</em></p>
+                    
+                    <p>La porte, qu'elle craignait tant, n'était plus intimidante.<br>
+                    Elle n'avait pas besoin de courir ou de tout réussir d'un seul coup.<br>
+                    Il suffisait de continuer à avancer, même lentement.</p>
+                    
+                    <p>Et à la fin de la journée, Little Ariel s'assit de nouveau, sa poche de lumière bien calée dans sa poitrine.</p>
+                    
+                    <p>Elle savait maintenant :<br>
+                    <strong>💛 Le courage n'est pas énorme.<br>
+                    💛 Il se cache dans les petits pas, faits avec sincérité et cœur.</strong></p>
+                    
+                    <div class="story-end">
+                        🌈 Fin (pour aujourd'hui) 🌈
+                        <div class="stars">🐾 🐾 🐾</div>
+                        <p style="margin-top: 1rem; font-size: 1rem; font-style: italic;">
+                            Chaque petit pas que tu fais est déjà courageux.<br>
+                            Avance doucement, et laisse ta lumière intérieure te guider 🫶
+                        </p>
+                    </div>
+                `
+            },
+            light3: {
+                title: "Little Ariel et le doux murmure",
+                theme: "🌸 Réconfort et patience",
+                type: "light",
+                content: `
+                    <p>Un matin calme, Little Ariel se réveilla avec la tête pleine de bruits et d'agitation.</p>
+                    
+                    <p>Tout semblait aller trop vite autour d'elle.</p>
+                    
+                    <p><em>"Comment puis-je rester tranquille dans tout ce bruit ?"</em> pensa-t-elle.</p>
+                    
+                    <div class="highlight-box">
+                        Ariel ferma les yeux et se concentra sur sa poche de lumière.<br>
+                        Elle inspira profondément, et un petit murmure doux 
+                        sembla sortir de son cœur :<br>
+                        💛 "Ralentis… ce n'est pas grave si tu ne fais 
+                        pas tout en même temps."
+                    </div>
+                    
+                    <p>Elle sourit.</p>
+                    
+                    <p>Ce murmure était comme une caresse invisible, légère et réconfortante.</p>
+                    
+                    <p>Little Ariel prit son temps.<br>
+                    Elle observa le monde autour d'elle.<br>
+                    Elle sentit sa respiration devenir plus calme.</p>
+                    
+                    <p>Chaque souffle la rendait un peu plus forte et un peu plus sereine.</p>
+                    
+                    <p><em>"Je n'ai pas besoin de tout contrôler,"</em> murmura-t-elle.<br>
+                    <em>"Je n'ai pas besoin d'être parfaite."</em></p>
+                    
+                    <p>La lumière dans sa poitrine s'agrandit légèrement, douce et chaleureuse.</p>
+                    
+                    <p>Elle comprit que prendre soin de soi et écouter son cœur était déjà un grand acte de courage.</p>
+                    
+                    <p>Et le monde, doucement, sembla ralentir avec elle.<br>
+                    Il n'était plus pressé, plus bruyant.<br>
+                    Il était juste… calme, doux et accueillant.</p>
+                    
+                    <p>Little Ariel sourit.</p>
+                    
+                    <p>Elle savait maintenant que chaque jour, même au milieu du tumulte, elle pouvait trouver un moment pour écouter le doux murmure de son cœur.</p>
+                    
+                    <div class="story-end">
+                        🌈 Fin (pour aujourd'hui) 🌈
+                        <div class="stars">🌸 🌸 🌸</div>
+                        <p style="margin-top: 1rem; font-size: 1rem; font-style: italic;">
+                            Écoute ton cœur, respire doucement et laisse la lumière te guider 🫶
+                        </p>
+                    </div>
+                `
+            },
+            light4: {
+                title: "Little Ariel et le câlin du cœur",
+                theme: "🤗 Compassion et soutien",
+                type: "light",
+                content: `
+                    <p>Un matin, Little Ariel se promenait dans le jardin.</p>
+                    
+                    <p>Elle vit un petit oiseau qui avait du mal à voler et un enfant qui avait l'air triste sur un banc.</p>
+                    
+                    <p>Ariel sentit son cœur se réchauffer.</p>
+                    
+                    <div class="highlight-box">
+                        Elle prit sa poche de lumière et murmura doucement :<br>
+                        💛 "Même un petit geste peut réchauffer un cœur."
+                    </div>
+                    
+                    <p>Elle s'approcha de l'enfant et tendit ses bras.</p>
+                    
+                    <p>Le petit enfant sourit timidement et se laissa enlacer.</p>
+                    
+                    <p>Ce simple câlin semblait dire :<br>
+                    <em>"Tu n'es pas seul. Je suis là."</em></p>
+                    
+                    <p>Puis Ariel se tourna vers le petit oiseau.</p>
+                    
+                    <p>Elle souffla doucement sa lumière autour de lui, comme un petit souffle chaud et réconfortant.</p>
+                    
+                    <p>Et peu à peu, l'oiseau battit ses ailes et s'éleva dans le ciel.</p>
+                    
+                    <p>Ariel comprit quelque chose d'important :</p>
+                    
+                    <p style="text-align: center; font-size: 1.2rem; margin: 2rem 0; color: #e74c3c; font-weight: 700;">
+                        💛 Donner de la gentillesse, même petite, 
+                        crée une lumière qui touche le cœur des autres…<br>
+                        💛 …et qui réchauffe aussi le sien.
+                    </p>
+                    
+                    <p>Little Ariel sourit.</p>
+                    
+                    <p>Elle remit sa poche de lumière près de son cœur et murmura :<br>
+                    <em>"Chaque petit geste de douceur est une victoire. Chaque câlin est une petite étoile."</em></p>
+                    
+                    <p>Et le monde, pour une fois, sembla doux et rempli de chaleur.</p>
+                    
+                    <div class="story-end">
+                        🌈 Fin (pour aujourd'hui) 🌈
+                        <div class="stars">🤗 🤗 🤗</div>
+                        <p style="margin-top: 1rem; font-size: 1rem; font-style: italic;">
+                            Un petit geste de gentillesse, un câlin, un mot doux…<br>
+                            Ça peut créer de grandes lumières dans le cœur 🫶
+                        </p>
+                    </div>
+                `
+            },
+            light5: {
+                title: "Little Ariel et l'étincelle de joie",
+                theme: "😊 Gratitude",
+                type: "light",
+                content: `
+                    <p>Un matin ensoleillé, Little Ariel marchait dans le parc.</p>
+                    
+                    <p>Les arbres bougeaient doucement avec le vent et les fleurs semblaient sourire.</p>
+                    
+                    <p>Pourtant, Ariel sentait son cœur un peu lourd.</p>
+                    
+                    <p>Elle pensa : <em>"Comment trouver la joie aujourd'hui, même dans les petites choses ?"</em></p>
+                    
+                    <div class="highlight-box">
+                        Elle toucha sa poche de lumière et une petite étincelle 
+                        dorée scintilla dans sa poitrine.<br>
+                        💛 "Même une toute petite joie peut illuminer ma journée," 
+                        se dit-elle.
+                    </div>
+                    
+                    <p>Elle regarda autour d'elle et vit un oiseau chanter, un papillon danser, et un enfant rire en jouant.</p>
+                    
+                    <p>Chaque petit détail semblait minuscule, mais ensemble, ils formaient un tableau lumineux dans son cœur.</p>
+                    
+                    <p>Ariel sourit doucement.</p>
+                    
+                    <p><em>"Voilà… même les petites choses comptent. Elles sont une lumière que l'on peut emporter partout."</em></p>
+                    
+                    <p>Elle ramassa une fleur tombée et la mit dans sa poche de lumière.</p>
+                    
+                    <p>Même ce geste simple semblait ajouter un éclat supplémentaire à son cœur.</p>
+                    
+                    <p>Little Ariel comprit que la gratitude pour les petites joies pouvait rendre chaque journée plus douce et plus brillante.</p>
+                    
+                    <p>Et le monde, encore une fois, sembla lui sourire en retour.</p>
+                    
+                    <div class="story-end">
+                        🌈 Fin (pour aujourd'hui) 🌈
+                        <div class="stars">😊 😊 😊</div>
+                        <p style="margin-top: 1rem; font-size: 1rem; font-style: italic;">
+                            Les petites joies, même minuscules, 
+                            sont des étincelles qui illuminent le cœur 🫶
+                        </p>
+                    </div>
+                `
+            },
+            light6: {
+                title: "Little Ariel et le calme intérieur",
+                theme: "🧘 Sérénité",
+                type: "light",
+                content: `
+                    <p>Un matin tranquille, Little Ariel s'assit au bord de son lit.</p>
+                    
+                    <p>Son cœur était agité, et ses pensées tourbillonnaient comme des feuilles dans le vent.</p>
+                    
+                    <p><em>"Comment puis-je retrouver la paix aujourd'hui ?"</em> pensa-t-elle.</p>
+                    
+                    <div class="highlight-box">
+                        Elle ferma les yeux et posa ses mains sur sa poche de lumière.<br>
+                        Une douce chaleur se répandit dans sa poitrine.<br>
+                        💛 "Respire doucement…" murmura-t-elle à elle-même.
+                    </div>
+                    
+                    <p>Ariel inspira profondément.<br>
+                    Puis elle expira lentement.<br>
+                    Encore une fois, et encore une fois.</p>
+                    
+                    <p>Petit à petit, les pensées devinrent plus calmes.<br>
+                    Le cœur battait plus doucement.<br>
+                    La lumière à l'intérieur d'elle brillait de plus en plus, douce et constante.</p>
+                    
+                    <p><em>"Même au milieu du tumulte,"</em> murmura Ariel,<br>
+                    <em>"je peux trouver une place de calme dans mon cœur."</em></p>
+                    
+                    <p>Elle sourit doucement.</p>
+                    
+                    <p>Le monde autour semblait ralentir avec elle, chaque souffle créant un petit espace de sérénité.</p>
+                    
+                    <p>Little Ariel comprit que le calme n'était pas quelque chose à attendre, mais quelque chose à créer à l'intérieur de soi.</p>
+                    
+                    <p>Et depuis ce jour, chaque fois que le monde devenait trop bruyant, elle se rappelait de sa poche de lumière et de la douceur du calme intérieur.</p>
+                    
+                    <div class="story-end">
+                        🌈 Fin (pour aujourd'hui) 🌈
+                        <div class="stars">🧘 🧘 🧘</div>
+                        <p style="margin-top: 1rem; font-size: 1rem; font-style: italic;">
+                            Ferme les yeux, respire doucement, 
+                            et laisse ta lumière intérieure t'apporter le calme 🫶
+                        </p>
+                    </div>
+                `
+            },
+            light7: {
+                title: "Little Ariel et l'étoile guide",
+                theme: "🌟 Espoir",
+                type: "light",
+                content: `
+                    <p>Un soir, Little Ariel regardait le ciel.</p>
+                    
+                    <p>Les étoiles brillaient doucement, et une en particulier semblait scintiller plus fort.</p>
+                    
+                    <div class="highlight-box">
+                        Elle sentit sa poche de lumière contre son cœur et murmura :<br>
+                        💛 "Même dans l'incertitude, ma lumière peut me guider."
+                    </div>
+                    
+                    <p>Elle pensa à tous les petits pas qu'elle avait faits, aux câlins, aux étincelles de joie et aux moments de calme qu'elle avait trouvés.</p>
+                    
+                    <p>Chaque geste, chaque souffle, chaque sourire avait créé une lumière dans son cœur.</p>
+                    
+                    <p>L'étoile brilla encore plus fort, comme pour lui montrer le chemin.</p>
+                    
+                    <p><em>"Je n'ai pas besoin de savoir tout ce qui vient,"</em> dit Ariel doucement.<br>
+                    <em>"Il suffit de suivre la lumière que je porte en moi."</em></p>
+                    
+                    <p>Alors elle se leva, inspirée et confiante.</p>
+                    
+                    <p>Elle sut que chaque pas vers demain serait éclairé par sa propre lumière intérieure.</p>
+                    
+                    <p>Et que, même dans l'obscurité, il y aurait toujours quelque chose pour la guider.</p>
+                    
+                    <p>Little Ariel sourit, remplie d'espoir.</p>
+                    
+                    <p>Elle regarda le ciel une dernière fois avant de se coucher, sachant que sa lumière et sa confiance seraient toujours là, prêtes à l'accompagner chaque jour.</p>
+                    
+                    <div class="story-end">
+                        🌈 Fin (pour aujourd'hui) 🌈
+                        <div class="stars">🌟 🌟 🌟</div>
+                        <p style="margin-top: 1rem; font-size: 1rem; font-style: italic;">
+                            Tu n'as pas besoin de tout savoir sur demain.<br>
+                            Suis simplement ta lumière intérieure et laisse-la te guider 🫶
+                        </p>
+                    </div>
+                `
+            }
+        };
+
+        // Navigation entre collections
+        function showCollection(collection) {
+            // Masquer toutes les sections
+            document.querySelectorAll('.collection-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Désactiver tous les boutons
+            document.querySelectorAll('.collection-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Afficher la section sélectionnée
+            document.getElementById(collection).classList.add('active');
+            
+            // Activer le bouton correspondant
+            event.target.classList.add('active');
+        }
+
+        // Ouvrir un livre
+        function openBook(bookId) {
+            const story = stories[bookId];
+            if (!story) return;
+            
+            document.getElementById('modalTitle').textContent = story.title;
+            document.getElementById('modalTheme').textContent = story.theme;
+            document.getElementById('modalBody').innerHTML = story.content;
+            
+            // Définir la classe de couleur du header
+            const header = document.getElementById('modalHeader');
+            header.className = 'modal-header ' + story.type;
+            
+            document.getElementById('bookModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Fermer le modal
+        function closeModal(event) {
+            if (!event || event.target.id === 'bookModal' || event.target.className === 'close-btn') {
+                document.getElementById('bookModal').style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Créer des étoiles flottantes
+        function createFloatingStars() {
+            const container = document.getElementById('floatingStars');
+            const symbols = ['⭐', '✨', '💫', '🌟'];
+            
+            setInterval(() => {
+                const star = document.createElement('div');
+                star.className = 'floating-star';
+                star.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                star.style.left = Math.random() * 100 + '%';
+                star.style.animationDuration = (10 + Math.random() * 20) + 's';
+                star.style.opacity = Math.random() * 0.5;
+                
+                container.appendChild(star);
+                
+                setTimeout(() => {
+                    star.remove();
+                }, 30000);
+            }, 2000);
+        }
+
+        // Initialiser
+        window.onload = createFloatingStars;
+
+        // Fermer avec Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
